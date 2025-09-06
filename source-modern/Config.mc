@@ -372,7 +372,7 @@ class Config {
         }
         return [
             // Colors for the second hand, in pairs with one color for each color mode
-            0xFF0000, 0xff0055, // red 
+            Graphics.COLOR_RED, Graphics.COLOR_DK_RED, // red 
             0xff5500, 0xffaa00, // orange
             0xffff00, 0xffff55, // yellow
             0x55ff00, 0x55ff00, // light green
