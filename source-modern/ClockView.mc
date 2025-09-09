@@ -26,6 +26,7 @@ import Toybox.WatchUi;
 
 // Global variable for the icon font. Initialized in ClockView.onLayout().
 var iconFont as FontResource?;
+var ledFont as FontResource?;
 
 // Implements the Swiss Railway Clock watch face for modern watches, using layers
 class ClockView extends WatchUi.WatchFace {
@@ -125,8 +126,11 @@ class ClockView extends WatchUi.WatchFace {
         if (Graphics has :FontReference) {
             var fontRef = WatchUi.loadResource(Rez.Fonts.Icons) as FontReference;
             iconFont = fontRef.get() as FontResource;
+            var ledFontRef = WatchUi.loadResource(Rez.Fonts.Led) as FontReference;
+            ledFont = ledFontRef.get() as FontResource;
         } else {
             iconFont = WatchUi.loadResource(Rez.Fonts.Icons) as FontResource;
+            ledFont = WatchUi.loadResource(Rez.Fonts.Led) as FontResource;
         }
 
         // A 2 dimensional array for the geometry of the watchface shapes - because the initialisation is more intuitive that way

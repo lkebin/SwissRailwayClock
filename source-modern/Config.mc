@@ -81,6 +81,8 @@ class Config {
         I_ALL 
     }
 
+    private var _weekday as Array<Symbol> = [:Sun, :Mon, :Tue, :Web, :Thu, :Fri, :Sat] as Array<Symbol>;
+
     // Symbols for the configuration item display name resources.
     // Must be in the same sequence as Item, above.
 	private var _itemSymbols as Array<Symbol> = [
@@ -142,10 +144,10 @@ class Config {
         [:AccentRed, :AccentOrange, :AccentYellow, :AccentLtGreen, :AccentGreen, :AccentLtBlue, :AccentBlue, :AccentPurple, :AccentPink], // I_ACCENT_COLOR
         [:Off, :Hourly, :EveryMinute, :EverySecond], // I_ACCENT_CYCLE
         [:DmContrastLtGray, :DmContrastDkGray, :DmContrastWhite], // I_DM_CONTRAST
-        [:Off, :HeartRate, :RecoveryTime, :Calories, :Steps, :FloorsClimbed, :Elevation], // I_COMPLICATION_1
-        [:Off, :HeartRate, :RecoveryTime, :Calories, :Steps, :FloorsClimbed, :Elevation], // I_COMPLICATION_2
-        [:Off, :HeartRate, :RecoveryTime, :FloorsClimbed], // I_COMPLICATION_3
-        [:Off, :HeartRate, :RecoveryTime, :FloorsClimbed]  // I_COMPLICATION_4
+        [:Off, :HeartRate, :RecoveryTime, :Calories, :Steps, :FloorsClimbed, :Elevation, :DateDisplayDayOnly, :DateDisplayWeekdayAndDay], // I_COMPLICATION_1
+        [:Off, :HeartRate, :RecoveryTime, :Calories, :Steps, :FloorsClimbed, :Elevation, :DateDisplayDayOnly, :DateDisplayWeekdayAndDay], // I_COMPLICATION_2
+        [:Off, :HeartRate, :RecoveryTime, :Calories, :Steps, :FloorsClimbed, :Elevation, :DateDisplayDayOnly, :DateDisplayWeekdayAndDay], // I_COMPLICATION_3
+        [:Off, :HeartRate, :RecoveryTime, :Calories, :Steps, :FloorsClimbed, :Elevation, :DateDisplayDayOnly, :DateDisplayWeekdayAndDay]  // I_COMPLICATION_4
      ] as Array< Array<Symbol> >;
 
     private var _values as Array<Number> = new Array<Number>[I_SIZE]; // Values for the configuration items
@@ -206,6 +208,10 @@ class Config {
     // Return a string resource for the setting (the name of the setting).
     public function getName(id as Item) as String {
         return getStringResource(_itemSymbols[id]);
+    }
+
+    public function getWeekdayName(dayOfWeek as Number) as String {
+        return getStringResource(_weekday[dayOfWeek - 1]);
     }
 
     // Return a string resource for the current value of the setting (the name of the option).
@@ -323,7 +329,7 @@ class Config {
             colors = [
                 Graphics.COLOR_BLACK, // C_FOREGROUND
                 Graphics.COLOR_WHITE, // C_BACKGROUND 
-                Graphics.COLOR_DK_GRAY, // C_TEXT
+                Graphics.COLOR_BLACK, // C_TEXT
                 Graphics.COLOR_DK_BLUE, // C_INDICATOR 
                 Graphics.COLOR_RED, // C_HEART_RATE 
                 Graphics.COLOR_BLUE, // C_PHONECONN 
@@ -337,7 +343,7 @@ class Config {
             colors = [
                 getContrastColor(), // C_FOREGROUND
                 Graphics.COLOR_BLACK, // C_BACKGROUND 
-                Graphics.COLOR_DK_GRAY, // C_TEXT
+                Graphics.COLOR_WHITE, // C_TEXT
                 Graphics.COLOR_BLUE, // C_INDICATOR 
                 Graphics.COLOR_RED, // C_HEART_RATE 
                 Graphics.COLOR_BLUE, // C_PHONECONN 

@@ -70,23 +70,40 @@ class Indicators {
         var b = (height-width)/2; 
 
         // Positions of the various indicators
+        // _pos = [
+        //     [(width * 0.73).toNumber(), (b + width * 0.50).toNumber()], //  0: 4th complication at 3 o'clock
+        //     [(width * 0.50).toNumber(), (b + width * 0.75).toNumber()], //  1: 4th complication at 6 o'clock
+        //     [(width * 0.27).toNumber(), (b + width * 0.50).toNumber()], //  2: 3rd complication at 9 o'clock
+        //     [(width * 0.50).toNumber(), (b + width * 0.30).toNumber()], //  3: Battery level indicator at 12 o'clock with notifications
+        //     [(width * 0.50).toNumber(), (b + width * 0.25).toNumber()], //  4: Battery level indicator at 12 o'clock w/o notifications
+        //     [(width * 0.50).toNumber(), (b + width * 0.165).toNumber()],//  5: Alarms and notifications at 12 o'clock
+        //     [0, 0],                                                     //  6: Phone connection indicator on the 6 o'clock tick mark (see updatePos() )
+        //     [(width * 0.75).toNumber(), (b + width * 0.50 - Graphics.getFontHeight(Graphics.FONT_MEDIUM)/2 - 1).toNumber()], // 7: Date (day format) at 3 o'clock
+        //     [(width * 0.50).toNumber(), (b + width * 0.65).toNumber()], //  8: Date (weekday and day format) at 6 o'clock, w/o steps
+        //     [(width * 0.50).toNumber(), (b + width * 0.69).toNumber()], //  9: Date (weekday and day format) at 6 o'clock, with steps
+        //     [(width * 0.50).toNumber(), (b + width * 0.70).toNumber()], // 10: 2nd complication at 6 o'clock, w/o date (weekday and day format)
+        //     [(width * 0.50).toNumber(), (b + width * 0.65).toNumber()], // 11: 2nd complication at 6 o'clock, with date (weekday and day format)
+        //     [(width * 0.50).toNumber(), (b + width * 0.76).toNumber()], // 12: 4th complication at 6 o'clock with steps
+        //     [(width * 0.50).toNumber(), (b + width * 0.39).toNumber()], // 13: 1st complication in upper half, with notifications and battery
+        //     [(width * 0.50).toNumber(), (b + width * 0.35).toNumber()]  // 14: 1st complication in upper half, w/o notifications but with battery
+        // ] as Array< Array<Number> >;
+
         _pos = [
-            [(width * 0.73).toNumber(), (b + width * 0.50).toNumber()], //  0: 4th complication at 3 o'clock
-            [(width * 0.50).toNumber(), (b + width * 0.75).toNumber()], //  1: 4th complication at 6 o'clock
-            [(width * 0.27).toNumber(), (b + width * 0.50).toNumber()], //  2: 3rd complication at 9 o'clock
-            [(width * 0.50).toNumber(), (b + width * 0.30).toNumber()], //  3: Battery level indicator at 12 o'clock with notifications
-            [(width * 0.50).toNumber(), (b + width * 0.25).toNumber()], //  4: Battery level indicator at 12 o'clock w/o notifications
-            [(width * 0.50).toNumber(), (b + width * 0.165).toNumber()],//  5: Alarms and notifications at 12 o'clock
-            [0, 0],                                                     //  6: Phone connection indicator on the 6 o'clock tick mark (see updatePos() )
-            [(width * 0.75).toNumber(), (b + width * 0.50 - Graphics.getFontHeight(Graphics.FONT_MEDIUM)/2 - 1).toNumber()], // 7: Date (day format) at 3 o'clock
-            [(width * 0.50).toNumber(), (b + width * 0.65).toNumber()], //  8: Date (weekday and day format) at 6 o'clock, w/o steps
-            [(width * 0.50).toNumber(), (b + width * 0.69).toNumber()], //  9: Date (weekday and day format) at 6 o'clock, with steps
-            [(width * 0.50).toNumber(), (b + width * 0.70).toNumber()], // 10: 2nd complication at 6 o'clock, w/o date (weekday and day format)
-            [(width * 0.50).toNumber(), (b + width * 0.65).toNumber()], // 11: 2nd complication at 6 o'clock, with date (weekday and day format)
-            [(width * 0.50).toNumber(), (b + width * 0.76).toNumber()], // 12: 4th complication at 6 o'clock with steps
-            [(width * 0.50).toNumber(), (b + width * 0.39).toNumber()], // 13: 1st complication in upper half, with notifications and battery
-            [(width * 0.50).toNumber(), (b + width * 0.35).toNumber()]  // 14: 1st complication in upper half, w/o notifications but with battery
-        ] as Array< Array<Number> >;
+            // Phone connection indicator on the 6 o'clock tick mark (see updatePos())
+            [0, 0],
+            // 1st complication at 12 o'clock 
+            [(width * 0.50).toNumber(), (b + width * 0.30).toNumber()],
+            // 2nd complication at 9 o'clock
+            [(width * 0.30).toNumber(), (b + width * 0.50).toNumber()],
+            // 3rd complication at 6 o'clock
+            [(width * 0.50).toNumber(), (b + width * 0.75).toNumber()],
+            // 4th complication at 3 o'clock
+            [(width * 0.70).toNumber(), (b + width * 0.50).toNumber()],
+            // 5th battery icon
+            [(width * 0.50).toNumber(), (b + width * 0.20).toNumber()],
+            // 6th alarm and notification icons
+            [(width * 0.50).toNumber(), (b + width * 0.62).toNumber()],
+        ];
     }
 
     (:legacy) public function initialize(width as Number, height as Number, clockRadius as Number) {
@@ -97,7 +114,7 @@ class Indicators {
 
     // Update any indicator positions, which depend on numbers that are not available yet when the constructor is called
     (:modern) public function updatePos(s0 as Float, s3 as Float) as Void {
-        _pos[6] = [(_width * 0.50).toNumber(), (_height * 0.50 + s3 + (s0 - Graphics.getFontHeight(iconFont as FontResource))/3).toNumber()];
+        _pos[0] = [(_width * 0.50).toNumber(), (_height * 0.50 + s3 + (s0 - Graphics.getFontHeight(iconFont as FontResource))/3).toNumber()];
     }
 
     (:legacy) public function updatePos(s0 as Float, s3 as Float) as Void {
@@ -384,30 +401,30 @@ class Indicators {
         }
 
         // Draw the date string
-        var info = Gregorian.info(Time.now(), Time.FORMAT_LONG);
-        dc.setColor(config.colors[Config.C_TEXT], Graphics.COLOR_TRANSPARENT);
-        idx = getDataFieldPosition(:dfLongDate);
-        if (-1 != idx) {
-            dc.drawText(
-                _pos[idx][0], 
-                _pos[idx][1], 
-                Graphics.FONT_MEDIUM, 
-                Lang.format("$1$ $2$", [info.day_of_week, info.day]), 
-                Graphics.TEXT_JUSTIFY_CENTER
-            );
-        }
-        else {
-            idx = getDataFieldPosition(:dfShortDate);
-            if (-1 != idx) {
-                dc.drawText(
-                    _pos[idx][0], 
-                    _pos[idx][1], 
-                    Graphics.FONT_MEDIUM, 
-                    info.day.format("%02d"), 
-                    Graphics.TEXT_JUSTIFY_CENTER
-                );
-            }
-        }
+        // var info = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
+        // dc.setColor(config.colors[Config.C_TEXT], Graphics.COLOR_TRANSPARENT);
+        // idx = getDataFieldPosition(:dfLongDate);
+        // if (-1 != idx) {
+        //     dc.drawText(
+        //         _pos[idx][0], 
+        //         _pos[idx][1], 
+        //         ledFont as FontResource,
+        //         Lang.format("$1$ $2$", [config.getWeekdayName(info.day_of_week), info.day]), 
+        //         Graphics.TEXT_JUSTIFY_CENTER
+        //     );
+        // }
+        // else {
+        //     idx = getDataFieldPosition(:dfShortDate);
+        //     if (-1 != idx) {
+        //         dc.drawText(
+        //             _pos[idx][0], 
+        //             _pos[idx][1], 
+        //             ledFont as FontResource,
+        //             info.day.format("%02d"), 
+        //             Graphics.TEXT_JUSTIFY_CENTER
+        //         );
+        //     }
+        // }
 
         // Draw the phone connection indicator on the 6 o'clock tick mark
         idx = getDataFieldPosition(:dfPhoneConnected);
@@ -498,79 +515,38 @@ class Indicators {
         switch (dataField) {
             case :dfBattery:
                 if (config.isEnabled(Config.I_BATTERY)) {
-                    idx = _iconsDrawn ? 3 : 4;
+                    idx = 5;
                 }
                 break;
             case :dfIcons:
                 if (   config.isEnabled(Config.I_ALARMS)
                     or config.isEnabled(Config.I_NOTIFICATIONS)) {
-                    idx = 5;
+                    idx = 6;
                 }
                 break;
             case :dfPhoneConnected:
                 if (config.isEnabled(Config.I_CONNECTED)) { 
-                    idx = 6; 
-                }
-                break;
-            case :dfShortDate:
-                if (:DateDisplayDayOnly == config.getOption(Config.I_DATE_DISPLAY)) { 
-                    idx = 7; 
-                }
-                break;
-            case :dfLongDate:
-                if (:DateDisplayWeekdayAndDay == config.getOption(Config.I_DATE_DISPLAY)) {
-                    if (config.isEnabled(Config.I_COMPLICATION_2)) {
-                        idx = _batteryDrawn or config.isEnabled(Config.I_COMPLICATION_1) ? 9 : 8;
-                    } else {
-                        idx = _batteryDrawn and config.isEnabled(Config.I_COMPLICATION_1) ? 9 : 8;
-                    }
+                    idx = 0; 
                 }
                 break;
             case :dfComplication4:
                 if (config.isEnabled(Config.I_COMPLICATION_4)) {
-                    idx = 0;
-                    if (:DateDisplayDayOnly == config.getOption(Config.I_DATE_DISPLAY)) {
-                        idx = (config.isEnabled(Config.I_COMPLICATION_2)) ? 12 : 1;
-                    }
+                    idx = 4;
                 }
                 break;
             case :dfComplication3:
                 if (config.isEnabled(Config.I_COMPLICATION_3)) { 
-                    idx = 2; 
+                    idx = 3; 
                 }
                 break;
             case :dfComplication2:
                 if (config.isEnabled(Config.I_COMPLICATION_2)) {
-                    if (_hrat6 or _dtat6) {
-                        idx = config.isEnabled(Config.I_COMPLICATION_1) or _batteryDrawn ? 11 : 3;
-                    } else {
-                        idx = config.isEnabled(Config.I_COMPLICATION_1) and _batteryDrawn and _iconsDrawn ? 11 : 10;
-                    }
+                    idx = 2;
                 }
                 break;
             case :dfComplication1:
                 if (config.isEnabled(Config.I_COMPLICATION_1)) {
-                    if (!_complication2Drawn) { // Place the 1st complication where the 2nd complication would usually be
-                        if (_hrat6 or _dtat6) {
-                            idx = _batteryDrawn ? 11 : 3;
-                        } else {
-                            idx = 10;
-                        }
-                    } else {
-                        // If the 2nd complication is drawn, (mostly) place the 1st complication in the upper
-                        // half of the screen. Do not squeeze the 1st complication in the upper half (13), if 
-                        // battery and icons are on and only the 2nd complication are at the bottom. Instead,
-                        // draw the 1st complication below the 2nd complication at the bottom then (12).
-                        if (_batteryDrawn) {
-                            if (_iconsDrawn) {
-                                idx = _hrat6 or _dtat6 ? 13 : 12;
-                            } else {
-                                idx = 14;
-                            }
-                        } else {
-                            idx = 3;
-                        }
-                    }
+                    idx = 1;
                 }
                 break;
             default:
@@ -589,11 +565,27 @@ class Indicators {
         var icon = "";
         var value = "";
         var v = null;
+        var date = null;
         switch (option) {
+            case :DateDisplayWeekdayAndDay:
+                icon = "";
+                date = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
+                value = Lang.format("$1$ $2$", [config.getWeekdayName(date.day_of_week), date.day]);
+                break;
+            case :DateDisplayDayOnly:
+                icon = "";
+                date = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
+                value = Lang.format("$1$", [date.day]);
+                break;
+            case :HeartRate:
+                icon = "H";
+                v = 180;
+                // Heart rate is handled separately, as it is drawn more often than the other indicators
+                break;
             case :RecoveryTime:
                 icon = "R";
-                //v = 8888;
-                v = config.hasRequiredFeature(option) ? activityMonitorInfo.timeToRecovery : null;
+                v = 180;
+                // v = config.hasRequiredFeature(option) ? activityMonitorInfo.timeToRecovery : null;
                 break;
             case :Calories:
                 icon = "C";
@@ -658,26 +650,34 @@ class Indicators {
             // Adjust the position for the location of the indicator and the length of the value
             var xpos2 = xpos; // adjusted x position for the current value
             var xpos3 = xpos; // x position for the largest value
-            var maxLen = 4; // length of the largest value
             var w2 = _width / 2;
-            if (xpos < w2) { // left align the indicator at 9 o'clock
-                xpos2 += _width * -0.024;
-                xpos3 = xpos2;
-            } else if (xpos > w2) { // right align the indicator at 3 o'clock
-                xpos2 += _width * [0.068, 0.019, -0.030, -0.070][(len > maxLen ? maxLen : len) - 1];
-                xpos3 += _width * -0.070;
-            } else { // center the indicator if it is on the line from 12 o'clock - 6 o'clock
-                maxLen = 5;
-                xpos2 += _width * [0.024, 0.000, -0.026, -0.048, -0.074][(len > maxLen ? maxLen : len) - 1];
-                xpos3 += _width * -0.074;
+            var maxWidth = w2;
+
+            if (xpos != w2) { // the indicator at 3 o'clock or 9 o'clock
+                maxWidth = w2 / 1.8; 
             }
+
+            var wIcon = 0;
+            if (icon.length() > 0) {
+                icon += "~";
+                wIcon = dc.getTextWidthInPixels(icon, iconFont);
+            }
+            var font = ledFont; 
+            var wReal = dc.getTextWidthInPixels(value, font);
+
+            xpos2 -= ((wIcon + wReal) / 2); 
+            xpos3 = xpos2 - ((maxWidth - wIcon - wReal) / 2);
+
             // Clear the indicator area
-            icon += "~";
-            var wl = dc.getTextWidthInPixels(icon, iconFont as FontResource);
-            var font = Graphics.FONT_TINY;
-            var wr = dc.getTextWidthInPixels("8", font) * maxLen;
-            var h = dc.getFontHeight(iconFont as FontResource); 
-            dc.setClip(xpos3 - wl, ypos - h*0.5, wl + wr, h);
+            var iconHeight = dc.getFontHeight(iconFont); 
+            var textHeight = dc.getFontHeight(font);
+            var h = iconHeight > textHeight ? iconHeight : textHeight;
+
+            // Uncomment to draw red box for debugging
+            // dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
+            // dc.drawRectangle(xpos3, ypos - h * 0.5, maxWidth + 1, h + 1);
+
+            dc.setClip(xpos3, ypos - h * 0.5, maxWidth + 1, h + 1);
             dc.setColor(Graphics.COLOR_TRANSPARENT, config.colors[Config.C_BACKGROUND]);
             dc.clear();
             dc.clearClip();
@@ -685,14 +685,14 @@ class Indicators {
             dc.setColor(color, Graphics.COLOR_TRANSPARENT);
             dc.drawText(
                 xpos2, 
-                ypos - 1, 
-                iconFont as FontResource, 
+                ypos, 
+                iconFont, 
                 icon, 
-                Graphics.TEXT_JUSTIFY_VCENTER | Graphics.TEXT_JUSTIFY_RIGHT
+                Graphics.TEXT_JUSTIFY_VCENTER | Graphics.TEXT_JUSTIFY_LEFT
             );
             dc.setColor(config.colors[Config.C_TEXT], Graphics.COLOR_TRANSPARENT);
             dc.drawText(
-                xpos2, 
+                xpos2 + wIcon, 
                 ypos, 
                 font,
                 value, 
